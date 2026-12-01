@@ -49,6 +49,14 @@ class HybridDetectionTest(unittest.TestCase):
         self.assertIn("url", categories)
         self.assertIn("ip_address", categories)
 
+    def test_labeled_fax_number_is_reported_as_fax(self) -> None:
+        candidates = detect_candidates("Phone: 555-013-4421 Fax: 555-013-7788 fax=555-013-7789")
+
+        self.assertEqual(
+            [(candidate.category, candidate.value) for candidate in candidates],
+            [("phone", "555-013-4421"), ("fax", "555-013-7788"), ("fax", "555-013-7789")],
+        )
+
     def test_expanded_sample_trace_builds_policy_decisions(self) -> None:
         trace_path = ROOT / "samples/traces/expanded_phi_variants.jsonl"
         policy_path = ROOT / "samples/policies/default.yml"
