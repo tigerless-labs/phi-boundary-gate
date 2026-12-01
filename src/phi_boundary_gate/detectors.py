@@ -80,7 +80,7 @@ RULES: tuple[PatternRule, ...] = (
             re.I,
         ),
         "Matched a labeled fax number.",
-        0.9,
+        0.93,
     ),
     PatternRule(
         "email",
